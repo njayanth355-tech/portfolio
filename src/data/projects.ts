@@ -20,9 +20,9 @@ export interface ProjectItem {
 export const GITHUB_USERNAME = "njayanth355-tech";
 export const GITHUB_PROFILE_URL = "https://github.com/njayanth355-tech";
 
-// TODO: Replace with your exact LinkedIn profile URL and email address
-export const LINKEDIN_PROFILE_URL = "";
-export const CONTACT_EMAIL = "";
+export const LINKEDIN_PROFILE_URL =
+  "https://www.linkedin.com/in/jayanth-n-28b2b63b0";
+export const CONTACT_EMAIL = "njayanth355@gmail.com";
 
 export const projects: ProjectItem[] = [
   {
