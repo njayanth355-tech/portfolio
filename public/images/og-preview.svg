@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(260 140) rotate(35) scale(460)">
+      <stop stop-color="#1265ED" stop-opacity="0.32" />
+      <stop offset="1" stop-color="#050812" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 490) rotate(-30) scale(420)">
+      <stop stop-color="#00AAFF" stop-opacity="0.22" />
+      <stop offset="1" stop-color="#050812" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#62A8FF" />
+      <stop offset="100%" stop-color="#2575FF" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#050812" />
+  <rect width="1200" height="630" fill="url(#glowA)" />
+  <rect width="1200" height="630" fill="url(#glowB)" />
+
+  <rect x="64" y="64" width="1072" height="502" rx="28" fill="#0B132B" fill-opacity="0.72" stroke="#54A2FF" stroke-opacity="0.28" stroke-width="2" />
+
+  <rect x="116" y="120" width="380" height="36" rx="18" fill="#2575FF" fill-opacity="0.14" stroke="#54A2FF" stroke-opacity="0.35" />
+  <circle cx="140" cy="138" r="5" fill="#39E6A1" />
+  <text x="158" y="143" fill="#8DBDFF" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1.6">
+    PORTFOLIO · SOCIAL PREVIEW PLACEHOLDER
+  </text>
+
+  <text x="116" y="255" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="78" font-weight="800" letter-spacing="-2">
+    Jayanth
+    <tspan fill="url(#accentGrad)"> N.</tspan>
+  </text>
+
+  <text x="116" y="318" fill="#8DBDFF" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="600">
+    Information Science &amp; Engineering Student | Aspiring Software Developer
+  </text>
+
+  <text x="116" y="374" fill="#929BAD" font-family="Inter, Arial, sans-serif" font-size="22">
+    Sri Siddhartha Institute of Technology (SSIT) · Full-Stack &amp; AI/ML
+  </text>
+
+  <rect x="116" y="446" width="340" height="52" rx="26" fill="#2575FF" fill-opacity="0.18" stroke="#54A2FF" stroke-opacity="0.4" />
+  <text x="148" y="478" fill="#E2EAF8" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600">
+    github.com/njayanth355-tech
+  </text>
+</svg>
