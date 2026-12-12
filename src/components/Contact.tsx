@@ -85,6 +85,7 @@ function validateForm(values: FormValues): FormErrors {
 
 export default function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
+  const isSubmittingRef = useRef(false);
   const [values, setValues] = useState<FormValues>(initialValues);
   const [errors, setErrors] = useState<FormErrors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof FormValues, boolean>>>({});
@@ -152,7 +153,7 @@ export default function Contact() {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (isSubmitting) return;
+    if (isSubmitting || isSubmittingRef.current) return;
 
     const nextErrors = validateForm(values);
     setTouched({ name: true, email: true, subject: true, message: true });
@@ -169,11 +170,12 @@ export default function Contact() {
     if (!CONTACT_ENDPOINT) {
       setFeedback({
         type: "error",
-        text: "Contact form delivery is not configured yet. Set VITE_CONTACT_ENDPOINT (for example, a Formspree endpoint) to enable live submissions, or connect via GitHub.",
+        text: "Contact form delivery is not configured yet. Set VITE_CONTACT_ENDPOINT to enable live submissions, or reach out via email.",
       });
       return;
     }
 
+    isSubmittingRef.current = true;
     setIsSubmitting(true);
     setFeedback(null);
 
@@ -192,8 +194,34 @@ export default function Contact() {
         }),
       });
 
-      if (!response.ok) {
-        throw new Error(`Request failed with status ${response.status}`);
+      const payload = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        success?: boolean;
+        error?: string;
+        errors?: Array<{ message?: string }>;
+      } | null;
+
+      const hasPayloadErrors = Boolean(payload?.errors?.length);
+      const isConfirmed =
+        response.ok &&
+        Boolean(payload) &&
+        (payload?.ok === true || payload?.success === true) &&
+        !hasPayloadErrors;
+
+      if (!isConfirmed) {
+        const apiErrorMessage =
+          payload?.errors
+            ?.map((item) => item.message?.trim())
+            .filter(Boolean)
+            .join(" ") || payload?.error?.trim();
+
+        setFeedback({
+          type: "error",
+          text:
+            apiErrorMessage ||
+            `Unable to send your message (status ${response.status}). Please try again or email directly.`,
+        });
+        return;
       }
 
       setValues(initialValues);
@@ -206,9 +234,10 @@ export default function Contact() {
     } catch {
       setFeedback({
         type: "error",
-        text: "Unable to send your message right now. Please try again later or reach out via GitHub.",
+        text: "Network error while sending your message. Please check your connection and try again.",
       });
     } finally {
+      isSubmittingRef.current = false;
       setIsSubmitting(false);
     }
   };

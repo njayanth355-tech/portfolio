@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# TODO: Uncomment and set your confirmed deployed URL once published:
-# Sitemap: https://your-confirmed-domain/sitemap.xml
+Sitemap: https://portfolio-jayanth-319c.vercel.app/sitemap.xml
