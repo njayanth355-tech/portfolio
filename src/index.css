@@ -1134,6 +1134,7 @@ section[id],
 .projects-section,
 .contact-section,
 .github-section,
+.social-links-section,
 .journey-section,
 .resume-section,
 .achievements-section {
@@ -1149,6 +1150,7 @@ section[id],
 .projects-container,
 .contact-container,
 .github-container,
+.social-links-container,
 .journey-container,
 .resume-container,
 .achievements-container {
@@ -1161,6 +1163,7 @@ section[id],
 .projects-heading,
 .contact-heading,
 .github-heading,
+.social-links-heading,
 .journey-heading,
 .resume-heading,
 .achievements-heading {
@@ -1172,6 +1175,7 @@ section[id],
 .projects-heading h2,
 .contact-heading h2,
 .github-heading h2,
+.social-links-heading h2,
 .journey-heading h2,
 .resume-heading h2,
 .achievements-heading h2 {
@@ -1187,6 +1191,7 @@ section[id],
 .projects-heading h2 span,
 .contact-heading h2 span,
 .github-heading h2 span,
+.social-links-heading h2 span,
 .journey-heading h2 span,
 .resume-heading h2 span,
 .achievements-heading h2 span {
@@ -1201,6 +1206,7 @@ section[id],
 .projects-heading p,
 .contact-heading p,
 .github-heading p,
+.social-links-heading p,
 .journey-heading p,
 .resume-heading p,
 .achievements-heading p {
@@ -2785,6 +2791,178 @@ section[id],
   letter-spacing: 2px;
 }
 
+/* BEYOND THE CODE / SOCIAL LINKS SECTION */
+
+.social-links-grid {
+  margin-top: 52px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.social-link-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border-radius: 22px;
+  border: 1px solid rgba(84, 162, 255, 0.16);
+  background: linear-gradient(
+    150deg,
+    rgba(14, 24, 50, 0.56),
+    rgba(7, 11, 24, 0.84)
+  );
+  backdrop-filter: blur(20px);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+.social-link-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 85% 15%,
+    rgba(55, 141, 255, 0.18),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.social-link-card:hover,
+.social-link-card:focus-visible {
+  transform: translateY(-6px);
+  border-color: rgba(84, 162, 255, 0.52);
+  box-shadow:
+    0 22px 55px rgba(0, 82, 215, 0.22),
+    0 0 28px rgba(37, 117, 255, 0.14);
+}
+
+.social-link-card:hover::before,
+.social-link-card:focus-visible::before {
+  opacity: 1;
+}
+
+.social-link-card:focus-visible {
+  outline: 2px solid #60b0ff;
+  outline-offset: 3px;
+}
+
+.social-link-card-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.social-link-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #6ab0ff;
+  border: 1px solid rgba(84, 162, 255, 0.24);
+  background: rgba(37, 117, 255, 0.12);
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.social-link-card:hover .social-link-icon,
+.social-link-card:focus-visible .social-link-icon {
+  transform: scale(1.06);
+  color: #ffffff;
+  border-color: rgba(106, 176, 255, 0.6);
+  background: rgba(37, 117, 255, 0.28);
+  box-shadow: 0 0 20px rgba(54, 133, 255, 0.32);
+}
+
+.social-link-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #8dbdff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.social-link-card:hover .social-link-arrow,
+.social-link-card:focus-visible .social-link-arrow {
+  transform: translate(2px, -2px);
+  color: #ffffff;
+  border-color: rgba(84, 162, 255, 0.45);
+  background: rgba(37, 117, 255, 0.18);
+}
+
+.social-link-body {
+  position: relative;
+  margin-top: 22px;
+}
+
+.social-link-body h3 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: #ffffff;
+}
+
+.social-link-handle {
+  display: inline-block;
+  margin-top: 5px;
+  color: #6ab0ff;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.social-link-body p {
+  margin-top: 12px;
+  color: #929bad;
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+.social-link-footer {
+  position: relative;
+  margin-top: auto;
+  padding-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #b7d6ff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: color 0.25s ease;
+}
+
+.social-link-card:hover .social-link-footer,
+.social-link-card:focus-visible .social-link-footer {
+  color: #ffffff;
+}
+
 /* JOURNEY & EDUCATION SECTION */
 
 .journey-layout {
@@ -3625,7 +3803,8 @@ section[id],
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .github-stats-grid {
+  .github-stats-grid,
+  .social-links-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -3647,6 +3826,7 @@ section[id],
   .projects-section,
   .contact-section,
   .github-section,
+  .social-links-section,
   .journey-section,
   .resume-section,
   .achievements-section {
@@ -3678,6 +3858,7 @@ section[id],
   .projects-section,
   .contact-section,
   .github-section,
+  .social-links-section,
   .journey-section,
   .resume-section,
   .achievements-section {
@@ -3689,6 +3870,7 @@ section[id],
   .projects-heading h2,
   .contact-heading h2,
   .github-heading h2,
+  .social-links-heading h2,
   .journey-heading h2,
   .resume-heading h2,
   .achievements-heading h2 {
@@ -3701,6 +3883,7 @@ section[id],
   .contact-card,
   .contact-form-card,
   .github-stat-card,
+  .social-link-card,
   .github-profile-banner,
   .github-activity-feed,
   .education-overview-card,
@@ -3758,7 +3941,8 @@ section[id],
 
   .interest-grid,
   .skills-items,
-  .github-stats-grid {
+  .github-stats-grid,
+  .social-links-grid {
     grid-template-columns: 1fr;
   }
 }

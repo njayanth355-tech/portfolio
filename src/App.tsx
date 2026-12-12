@@ -21,6 +21,7 @@ import { GITHUB_PROFILE_URL, LINKEDIN_PROFILE_URL } from "./data/projects";
 import { developerProfile } from "./data/profile";
 
 const GitHubActivity = lazy(() => import("./components/GitHubActivity"));
+const SocialLinks = lazy(() => import("./components/SocialLinks"));
 const Journey = lazy(() => import("./components/Journey"));
 const Resume = lazy(() => import("./components/Resume"));
 const CertificationsAchievements = lazy(
@@ -405,6 +406,12 @@ function App() {
       <div id="github" className="lazy-section-slot">
         <Suspense fallback={<SectionFallback />}>
           <GitHubActivity />
+        </Suspense>
+      </div>
+
+      <div id="social" className="lazy-section-slot">
+        <Suspense fallback={<SectionFallback />}>
+          <SocialLinks />
         </Suspense>
       </div>
 
