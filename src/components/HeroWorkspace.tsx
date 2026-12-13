@@ -8,6 +8,8 @@ import {
   GitBranch,
   Terminal,
   CheckCircle2,
+  Cpu,
+  Layers,
 } from "lucide-react";
 
 interface FloatingTechCard {
@@ -21,31 +23,31 @@ const floatingCards: FloatingTechCard[] = [
   {
     name: "React",
     meta: "UI Architecture",
-    icon: <Atom size={17} aria-hidden="true" />,
+    icon: <Atom size={16} aria-hidden="true" />,
     slotClass: "tech-card-react",
   },
   {
     name: "AI / ML",
-    meta: "Intelligent Models",
-    icon: <BrainCircuit size={17} aria-hidden="true" />,
+    meta: "Intelligent Systems",
+    icon: <BrainCircuit size={16} aria-hidden="true" />,
     slotClass: "tech-card-aiml",
   },
   {
     name: "JavaScript",
     meta: "Dynamic Web",
-    icon: <Braces size={17} aria-hidden="true" />,
+    icon: <Braces size={16} aria-hidden="true" />,
     slotClass: "tech-card-js",
   },
   {
     name: "Python",
-    meta: "Automation & AI",
-    icon: <FileCode2 size={17} aria-hidden="true" />,
+    meta: "Flask & Automation",
+    icon: <FileCode2 size={16} aria-hidden="true" />,
     slotClass: "tech-card-python",
   },
   {
     name: "Java",
-    meta: "Core Systems",
-    icon: <Coffee size={17} aria-hidden="true" />,
+    meta: "Core Foundations",
+    icon: <Coffee size={16} aria-hidden="true" />,
     slotClass: "tech-card-java",
   },
 ];
@@ -77,10 +79,9 @@ const codeLines = [
     content: (
       <>
         {"  "}
-        <span className="tok-prop">focus</span>
-        <span className="tok-op">:</span> [
-        <span className="tok-str">"Full-Stack"</span>,{" "}
-        <span className="tok-str">"AI / ML"</span>],
+        <span className="tok-prop">degree</span>
+        <span className="tok-op">:</span>{" "}
+        <span className="tok-str">"B.E. ISE · 2nd Year"</span>,
       </>
     ),
   },
@@ -89,11 +90,10 @@ const codeLines = [
     content: (
       <>
         {"  "}
-        <span className="tok-prop">stack</span>
+        <span className="tok-prop">focus</span>
         <span className="tok-op">:</span> [
-        <span className="tok-str">"React"</span>,{" "}
-        <span className="tok-str">"Python"</span>,{" "}
-        <span className="tok-str">"Java"</span>],
+        <span className="tok-str">"Full-Stack"</span>,{" "}
+        <span className="tok-str">"AI / ML"</span>],
       </>
     ),
   },
@@ -102,12 +102,11 @@ const codeLines = [
     content: (
       <>
         {"  "}
-        <span className="tok-prop">build</span>
-        <span className="tok-op">:</span>{" "}
-        <span className="tok-fn">craftExperience</span>
-        <span className="tok-op">(</span>
-        <span className="tok-str">"future"</span>
-        <span className="tok-op">)</span>,
+        <span className="tok-prop">stack</span>
+        <span className="tok-op">:</span> [
+        <span className="tok-str">"React"</span>,{" "}
+        <span className="tok-str">"Python"</span>,{" "}
+        <span className="tok-str">"Java"</span>],
       </>
     ),
   },
@@ -128,10 +127,18 @@ const codeLines = [
   },
 ];
 
+function canUsePointerParallax(): boolean {
+  if (typeof window === "undefined") return false;
+  const fineHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return fineHover && !reducedMotion;
+}
+
 export default function HeroWorkspace() {
   const stageRef = useRef<HTMLDivElement>(null);
 
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
+    if (!canUsePointerParallax()) return;
     const stage = stageRef.current;
     if (!stage) return;
 
@@ -157,10 +164,11 @@ export default function HeroWorkspace() {
       ref={stageRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      aria-label="Interactive developer workspace preview"
+      aria-label="Interactive 3D developer workspace preview"
     >
       <div className="workspace-glow" aria-hidden="true" />
       <div className="workspace-ring" aria-hidden="true" />
+      <div className="workspace-ring-inner" aria-hidden="true" />
 
       <div className="workspace-editor">
         <div className="editor-topbar">
@@ -201,7 +209,28 @@ export default function HeroWorkspace() {
           </span>
           <span className="status-ok">
             <CheckCircle2 size={12} aria-hidden="true" />
-            0 errors · TypeScript
+            TypeScript · strict
+          </span>
+        </div>
+      </div>
+
+      <div className="workspace-telemetry-panel" aria-hidden="true">
+        <div className="telemetry-panel-header">
+          <Layers size={12} />
+          <span>SYSTEMS // STACK</span>
+        </div>
+        <div className="telemetry-row">
+          <span className="telemetry-key">UI</span>
+          <span className="telemetry-val">React 19 · Vite · TS</span>
+        </div>
+        <div className="telemetry-row">
+          <span className="telemetry-key">API</span>
+          <span className="telemetry-val">Python · Flask · SQLite</span>
+        </div>
+        <div className="telemetry-row">
+          <span className="telemetry-key">LOC</span>
+          <span className="telemetry-val">
+            <Cpu size={11} /> SSIT Tumkur
           </span>
         </div>
       </div>

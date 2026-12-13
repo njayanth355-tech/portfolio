@@ -5,7 +5,6 @@ import {
   Trophy,
   Rocket,
   ArrowUpRight,
-  Clock,
 } from "lucide-react";
 import type {
   AchievementCategory,
@@ -31,22 +30,13 @@ function getCategoryIcon(category: AchievementCategory): ReactNode {
 
 export default function AchievementCard({ item }: AchievementCardProps) {
   return (
-    <article
-      className={`achievement-card${item.isPlaceholder ? " is-placeholder" : ""}`}
-    >
+    <article className="achievement-card">
       <div className="achievement-card-top">
         <span className="achievement-icon">
           {getCategoryIcon(item.category)}
         </span>
 
-        <span
-          className={`achievement-category-pill${
-            item.isPlaceholder ? " is-pending" : ""
-          }`}
-        >
-          {item.isPlaceholder && <Clock size={11} aria-hidden="true" />}
-          {item.category}
-        </span>
+        <span className="achievement-category-pill">{item.category}</span>
       </div>
 
       <h4>{item.title}</h4>

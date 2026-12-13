@@ -1,0 +1,415 @@
+/* RESPONSIVE BREAKPOINTS & ACCESSIBILITY MEDIA QUERIES */
+
+@media (max-width: 1240px) {
+  .nav-links {
+    gap: 11px;
+    padding: 10px 15px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .nav-links {
+    gap: 13px;
+    padding: 11px 16px;
+  }
+
+  .nav-links a {
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .about-editorial-header {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .about-lead-copy {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .education-timeline-column {
+    position: static;
+  }
+
+  .skills-grid.skills-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skills-category.is-wide-bento,
+  .skills-category.is-compact-bento,
+  .skills-category.is-span-bento {
+    grid-column: span 1;
+  }
+
+  .skills-category.is-span-bento .skills-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .projects-grid,
+  .cert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .github-stats-grid,
+  .social-links-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .journey-layout,
+  .resume-showcase-card,
+  .profile-card,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1060px) {
+  .nav-links,
+  .nav-contact {
+    display: none;
+  }
+
+  .hero {
+    padding-top: 28px;
+  }
+
+  .hero-grid-stage {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero-visual {
+    min-height: 440px;
+  }
+
+  .workspace-stage {
+    height: 400px;
+  }
+
+  .chapter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tech-card-react {
+    left: 6px;
+  }
+
+  .tech-card-aiml,
+  .tech-card-js {
+    right: 6px;
+  }
+}
+
+@media (max-width: 900px) {
+  .project-card.is-spotlight {
+    grid-template-columns: 1fr;
+  }
+
+  .about-section,
+  .skills-section,
+  .projects-section,
+  .contact-section,
+  .github-section,
+  .social-links-section,
+  .journey-section,
+  .resume-section,
+  .achievements-section {
+    padding: 90px 7%;
+  }
+
+  .site-footer-page {
+    padding: 28px 7% 36px;
+  }
+
+  .about-cards,
+  .skills-grid,
+  .skills-grid.skills-bento-grid,
+  .contact-cards,
+  .github-feed-list,
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .interest-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .projects-grid,
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    height: 68px;
+  }
+
+  .nav-status-pill {
+    display: none;
+  }
+
+  .chapter-overlay-panel {
+    padding: 24px 18px;
+  }
+
+  .chapter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 20px;
+  }
+
+  .hero-grid-stage {
+    padding: 16px 7% 28px;
+  }
+
+  .hero-description {
+    font-size: 13.5px;
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+  }
+
+  .hero-visual {
+    min-height: auto;
+    padding: 28px 0;
+  }
+
+  .workspace-stage {
+    height: auto;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .workspace-ring {
+    width: 260px;
+    height: 260px;
+  }
+
+  .workspace-ring-inner {
+    width: 200px;
+    height: 200px;
+  }
+
+  .workspace-editor {
+    transform: none;
+  }
+
+  .workspace-telemetry-panel {
+    position: static;
+    width: 100%;
+    transform: none;
+  }
+
+  .editor-body {
+    padding: 12px 10px;
+    font-size: 10.5px;
+  }
+
+  .floating-tech-layer {
+    position: static;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .floating-tech-card {
+    position: static;
+    transform: none;
+    animation: none;
+    padding: 9px 11px;
+  }
+
+  .tech-card-java {
+    grid-column: span 2;
+  }
+
+  .hero-bottom-meta {
+    padding: 14px 7% 20px;
+  }
+
+  .about-section,
+  .skills-section,
+  .projects-section,
+  .contact-section,
+  .github-section,
+  .social-links-section,
+  .journey-section,
+  .resume-section,
+  .achievements-section {
+    padding: 75px 7%;
+  }
+
+  .about-heading h2,
+  .skills-heading h2,
+  .projects-heading h2,
+  .contact-heading h2,
+  .github-heading h2,
+  .social-links-heading h2,
+  .journey-heading h2,
+  .resume-heading h2,
+  .achievements-heading h2 {
+    letter-spacing: -1.2px;
+  }
+
+  .about-card,
+  .skills-category,
+  .project-card,
+  .contact-card,
+  .contact-form-card,
+  .github-stat-card,
+  .social-link-card,
+  .github-profile-banner,
+  .github-activity-feed,
+  .education-overview-card,
+  .timeline-card,
+  .resume-showcase-card,
+  .resume-pdf-card,
+  .cert-card,
+  .achievement-card,
+  .profile-card {
+    padding: 24px;
+  }
+
+  .contact-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-identity-col {
+    flex-direction: column;
+  }
+
+  .profile-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-title {
+    font-size: 42px;
+    letter-spacing: -1.5px;
+  }
+
+  .resume-actions {
+    flex-direction: column;
+  }
+
+  .resume-btn {
+    width: 100%;
+  }
+
+  .journey-timeline {
+    padding-left: 44px;
+  }
+
+  .timeline-rail {
+    left: 15px;
+  }
+
+  .timeline-marker {
+    left: -44px;
+  }
+
+  .timeline-node {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+
+  .interest-grid,
+  .skills-items,
+  .skills-category.is-span-bento .skills-items,
+  .github-stats-grid,
+  .social-links-grid,
+  .learning-areas-list {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-portrait-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .developer-learning-panel {
+    padding: 20px;
+  }
+
+  .not-found-card {
+    padding: 34px 22px;
+  }
+
+  .not-found-terminal-body {
+    font-size: 11px;
+  }
+
+  .not-found-home-btn {
+    width: 100%;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor-layer {
+    display: none;
+  }
+
+  .tilt-card {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader {
+    display: none;
+  }
+  .custom-cursor-layer {
+    display: none;
+  }
+
+  .workspace-stage {
+    --mx: 0 !important;
+    --my: 0 !important;
+  }
+
+  .hero-marquee {
+    mask-image: none;
+    padding: 12px 7%;
+  }
+
+  .hero-marquee-track {
+    animation: none;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 20px;
+  }
+
+  .hero-marquee-duplicate {
+    display: none;
+  }
+
+  .tilt-card {
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   Github,
   FolderGit2,
@@ -13,8 +12,7 @@ import {
 } from "lucide-react";
 import { GITHUB_PROFILE_URL, GITHUB_USERNAME } from "../data/projects";
 import StatCard from "./StatCard";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useScrollReveal } from "../animations/useScrollReveal";
 
 interface GitHubUserResponse {
   login: string;
@@ -90,44 +88,31 @@ export default function GitHubActivity() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+  useScrollReveal(sectionRef, (sectionEl) => {
+    gsap.from(".github-heading", {
+      y: 28,
+      duration: 0.75,
+      ease: "power3.out",
+      clearProps: "transform",
+      scrollTrigger: {
+        trigger: sectionEl,
+        start: "top 92%",
+        once: true,
+      },
+    });
 
-    if (prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from(".github-heading", {
-        y: 40,
-        opacity: 0,
-        duration: 0.9,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-          once: true,
-        },
-      });
-
-      gsap.from(".github-dashboard", {
-        y: 40,
-        opacity: 0,
-        duration: 0.85,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: ".github-dashboard",
-          start: "top 84%",
-          once: true,
-        },
-      });
-    }, sectionRef);
-
-    ScrollTrigger.refresh();
-    return () => ctx.revert();
-  }, []);
+    gsap.from(".github-dashboard", {
+      y: 28,
+      duration: 0.75,
+      ease: "power3.out",
+      clearProps: "transform",
+      scrollTrigger: {
+        trigger: ".github-dashboard",
+        start: "top 92%",
+        once: true,
+      },
+    });
+  });
 
   useEffect(() => {
     const controller = new AbortController();

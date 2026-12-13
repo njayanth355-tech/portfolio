@@ -1,219 +1,339 @@
-import { useEffect, useRef } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
+  School,
+  Landmark,
   GraduationCap,
-  Building2,
-  BookOpen,
-  UserCheck,
   Terminal,
   Binary,
-  Globe,
+  Coffee,
+  Braces,
+  Palette,
+  Atom,
+  FileCode2,
   Server,
   BrainCircuit,
   GitBranch,
 } from "lucide-react";
-import TimelineItem, { type JourneyMilestone } from "./TimelineItem";
+import TimelineItem, { type EducationStage } from "./TimelineItem";
+import { useScrollReveal } from "../animations/useScrollReveal";
 
-gsap.registerPlugin(ScrollTrigger);
-
-const milestones: JourneyMilestone[] = [
+const educationStages: EducationStage[] = [
   {
-    id: "programming-fundamentals",
+    id: "chethana-vidya-mandira",
+    yearBadge: "2022",
+    institution: "Chethana Vidya Mandira",
+    qualification: "SSLC / 10th Standard",
+    statusLabel: "Completed · 2022",
+    icon: <School size={18} aria-hidden="true" />,
+  },
+  {
+    id: "vidyanidhi-pu-college",
+    yearBadge: "2025",
+    institution: "Vidyanidhi PU College",
+    qualification: "Pre-University Education",
+    statusLabel: "Completed · 2025",
+    icon: <Landmark size={18} aria-hidden="true" />,
+  },
+  {
+    id: "ssit-ise",
+    yearBadge: "2025–Present",
+    institution: "Sri Siddhartha Institute of Technology (SSIT)",
+    qualification: "B.E. — Information Science & Engineering",
+    subDetail: "Sri Siddhartha Academy of Higher Education",
+    statusLabel: "2nd Year · Current",
+    isCurrent: true,
+    icon: <GraduationCap size={18} aria-hidden="true" />,
+  },
+];
+
+type LearningStageFilter =
+  | "All"
+  | "Foundation"
+  | "Building With"
+  | "Currently Learning";
+
+interface LearningArea {
+  id: string;
+  step: string;
+  name: string;
+  focus: string;
+  stage: Exclude<LearningStageFilter, "All">;
+  progress: number;
+  icon: ReactNode;
+}
+
+const learningAreas: LearningArea[] = [
+  {
+    id: "c-programming",
     step: "01",
-    title: "Programming fundamentals — C and Java",
-    description:
-      "Building core problem-solving intuition through procedural programming in C and object-oriented design principles in Java.",
-    tags: ["C", "Java", "OOP", "Logic"],
-    status: "Foundation",
-    icon: <Terminal size={17} aria-hidden="true" />,
+    name: "C Programming",
+    focus: "Pointers, arrays, procedural logic & memory fundamentals",
+    stage: "Foundation",
+    progress: 82,
+    icon: <Terminal size={16} aria-hidden="true" />,
   },
   {
     id: "dsa",
     step: "02",
-    title: "Data Structures and Algorithms",
-    description:
-      "Practicing algorithmic thinking, recursion, trees, graphs, and time-space complexity analysis to write efficient code.",
-    tags: ["Arrays & Trees", "Graphs", "Problem Solving"],
-    status: "Currently Learning",
-    icon: <Binary size={17} aria-hidden="true" />,
+    name: "Data Structures and Algorithms",
+    focus: "Linear & non-linear structures, recursion & problem solving",
+    stage: "Currently Learning",
+    progress: 68,
+    icon: <Binary size={16} aria-hidden="true" />,
   },
   {
-    id: "web-development",
+    id: "java",
     step: "03",
-    title: "Web Development — HTML, CSS, JavaScript and React",
-    description:
-      "Crafting responsive, interactive interfaces with semantic markup, modern CSS layouts, TypeScript/JavaScript, and React components.",
-    tags: ["HTML", "CSS", "JavaScript", "React"],
-    status: "Currently Learning",
-    icon: <Globe size={17} aria-hidden="true" />,
+    name: "Java",
+    focus: "Object-oriented programming principles & structured design",
+    stage: "Currently Learning",
+    progress: 66,
+    icon: <Coffee size={16} aria-hidden="true" />,
   },
   {
-    id: "backend-development",
+    id: "javascript",
     step: "04",
-    title: "Backend Development — Python and Flask",
-    description:
-      "Developing server-side APIs, routing logic, and data-driven application backends using Python and Flask.",
-    tags: ["Python", "Flask", "REST APIs"],
-    status: "Currently Learning",
-    icon: <Server size={17} aria-hidden="true" />,
+    name: "JavaScript",
+    focus: "DOM interactivity, async workflows & modern ES syntax",
+    stage: "Building With",
+    progress: 76,
+    icon: <Braces size={16} aria-hidden="true" />,
+  },
+  {
+    id: "html-css",
+    step: "05",
+    name: "HTML and CSS",
+    focus: "Semantic layouts, responsive Flexbox/Grid & visual craft",
+    stage: "Building With",
+    progress: 85,
+    icon: <Palette size={16} aria-hidden="true" />,
+  },
+  {
+    id: "react",
+    step: "06",
+    name: "React",
+    focus: "Component architecture, hooks & TypeScript UI systems",
+    stage: "Building With",
+    progress: 75,
+    icon: <Atom size={16} aria-hidden="true" />,
+  },
+  {
+    id: "python",
+    step: "07",
+    name: "Python",
+    focus: "Backend scripting, automation & data-driven prototyping",
+    stage: "Building With",
+    progress: 80,
+    icon: <FileCode2 size={16} aria-hidden="true" />,
+  },
+  {
+    id: "flask",
+    step: "08",
+    name: "Flask",
+    focus: "REST APIs, template rendering & SQLite web backends",
+    stage: "Building With",
+    progress: 72,
+    icon: <Server size={16} aria-hidden="true" />,
   },
   {
     id: "ai-ml",
-    step: "05",
-    title: "Artificial Intelligence and Machine Learning",
-    description:
-      "Exploring machine learning workflows, intelligent systems, and practical AI integrations across real-world prototypes.",
-    tags: ["AI / ML", "Python", "Intelligent Systems"],
-    status: "Currently Learning",
-    icon: <BrainCircuit size={17} aria-hidden="true" />,
+    step: "09",
+    name: "AI and Machine Learning",
+    focus: "Anomaly detection prototypes & intelligent workflow concepts",
+    stage: "Currently Learning",
+    progress: 60,
+    icon: <BrainCircuit size={16} aria-hidden="true" />,
   },
   {
     id: "git-github",
-    step: "06",
-    title: "Git, GitHub and software development",
-    description:
-      "Strengthening day-to-day engineering habits with version control, branching workflows, project structuring, and collaboration on GitHub.",
-    tags: ["Git", "GitHub", "Workflows"],
-    status: "Currently Learning",
-    icon: <GitBranch size={17} aria-hidden="true" />,
+    step: "10",
+    name: "Git and GitHub",
+    focus: "Version control, commits, branching & repository publishing",
+    stage: "Building With",
+    progress: 78,
+    icon: <GitBranch size={16} aria-hidden="true" />,
   },
+];
+
+const stageFilters: LearningStageFilter[] = [
+  "All",
+  "Foundation",
+  "Building With",
+  "Currently Learning",
 ];
 
 export default function Journey() {
   const sectionRef = useRef<HTMLElement>(null);
+  const [stageFilter, setStageFilter] = useState<LearningStageFilter>("All");
 
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+  const visibleAreas =
+    stageFilter === "All"
+      ? learningAreas
+      : learningAreas.filter((area) => area.stage === stageFilter);
 
-    if (prefersReducedMotion) return;
+  useScrollReveal(sectionRef, (sectionEl) => {
+    gsap.from(".journey-heading", {
+      y: 26,
+      duration: 0.75,
+      ease: "power3.out",
+      clearProps: "transform",
+      scrollTrigger: {
+        trigger: sectionEl,
+        start: "top 92%",
+        once: true,
+      },
+    });
 
-    const ctx = gsap.context(() => {
-      gsap.from(".journey-heading", {
-        y: 40,
-        opacity: 0,
-        duration: 0.9,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-          once: true,
-        },
-      });
+    gsap.from(".timeline-rail", {
+      scaleY: 0,
+      transformOrigin: "top center",
+      duration: 0.95,
+      ease: "power2.out",
+      clearProps: "transform",
+      scrollTrigger: {
+        trigger: ".journey-timeline",
+        start: "top 90%",
+        once: true,
+      },
+    });
 
-      gsap.from(".education-overview-card", {
-        y: 40,
-        opacity: 0,
-        duration: 0.85,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: ".journey-layout",
-          start: "top 82%",
-          once: true,
-        },
-      });
+    gsap.from(".timeline-item", {
+      x: -16,
+      duration: 0.6,
+      stagger: 0.1,
+      ease: "power3.out",
+      clearProps: "transform",
+      scrollTrigger: {
+        trigger: ".journey-timeline",
+        start: "top 90%",
+        once: true,
+      },
+    });
 
-      gsap.from(".timeline-rail", {
-        scaleY: 0,
-        transformOrigin: "top center",
-        duration: 1.1,
-        ease: "power2.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: ".journey-timeline",
-          start: "top 82%",
-          once: true,
-        },
-      });
-
-      gsap.from(".timeline-item", {
-        x: 24,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.12,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: ".journey-timeline",
-          start: "top 82%",
-          once: true,
-        },
-      });
-    }, sectionRef);
-
-    ScrollTrigger.refresh();
-    return () => ctx.revert();
-  }, []);
+    gsap.from(".learning-progress-fill", {
+      scaleX: 0,
+      transformOrigin: "left center",
+      duration: 0.8,
+      stagger: 0.05,
+      ease: "power2.out",
+      clearProps: "transform",
+      scrollTrigger: {
+        trigger: ".developer-learning-panel",
+        start: "top 90%",
+        once: true,
+      },
+    });
+  });
 
   return (
-    <section className="journey-section" ref={sectionRef}>
+    <section className="journey-section" id="education" ref={sectionRef}>
       <div className="journey-container">
         <div className="journey-heading">
-          <span className="section-label">06 — MY JOURNEY</span>
+          <span className="section-label">02 — MY JOURNEY</span>
 
           <h2>
             The Journey <span>So Far.</span>
           </h2>
 
           <p>
-            My academic foundation in Information Science and Engineering
-            alongside the core technical areas I am actively learning and
-            building with.
+            My academic path from school to pursuing B.E. in Information Science
+            &amp; Engineering at SSIT, paired with the core technologies I am
+            actively learning and building with.
           </p>
         </div>
 
         <div className="journey-layout">
-          <aside className="education-overview-card">
-            <div className="education-card-top">
-              <div className="about-card-icon">
-                <GraduationCap size={24} aria-hidden="true" />
-              </div>
-              <span className="timeline-status is-learning">
-                <span className="timeline-status-dot" aria-hidden="true" />
-                Active Study
-              </span>
+          <div className="education-timeline-column">
+            <div className="journey-subhead">
+              <span className="card-label">EDUCATION TIMELINE</span>
+              <h3>Academic Milestones</h3>
             </div>
 
-            <span className="card-label">EDUCATION</span>
+            <div className="journey-timeline">
+              <div className="timeline-rail" aria-hidden="true" />
+              {educationStages.map((item) => (
+                <TimelineItem key={item.id} item={item} />
+              ))}
+            </div>
+          </div>
 
-            <h3>Sri Siddhartha Institute of Technology (SSIT)</h3>
-
-            <dl className="education-meta-list">
-              <div className="education-meta-row">
-                <dt>
-                  <BookOpen size={15} aria-hidden="true" />
-                  <span>Branch</span>
-                </dt>
-                <dd>Information Science and Engineering</dd>
+          <div
+            className="developer-learning-panel"
+            id="journey"
+            aria-label="Developer technical learning progression"
+          >
+            <div className="learning-panel-header">
+              <div className="journey-subhead">
+                <span className="card-label">DEVELOPER JOURNEY</span>
+                <h3>Technical Learning Progression</h3>
               </div>
 
-              <div className="education-meta-row">
-                <dt>
-                  <UserCheck size={15} aria-hidden="true" />
-                  <span>Current Status</span>
-                </dt>
-                <dd>Undergraduate Student</dd>
+              <div
+                className="editorial-filter-bar"
+                role="group"
+                aria-label="Filter learning tracks by stage"
+              >
+                {stageFilters.map((filter) => (
+                  <button
+                    key={filter}
+                    type="button"
+                    onClick={() => setStageFilter(filter)}
+                    className={`editorial-filter-btn${
+                      stageFilter === filter ? " is-active" : ""
+                    }`}
+                    aria-pressed={stageFilter === filter}
+                  >
+                    {filter}
+                  </button>
+                ))}
               </div>
+            </div>
 
-              <div className="education-meta-row">
-                <dt>
-                  <Building2 size={15} aria-hidden="true" />
-                  <span>University</span>
-                </dt>
-                <dd>Sri Siddhartha Academy of Higher Education</dd>
-              </div>
-            </dl>
-          </aside>
+            <div className="learning-areas-list">
+              {visibleAreas.map((area) => (
+                <article className="learning-area-card" key={area.id}>
+                  <div className="learning-area-top">
+                    <div className="learning-area-title">
+                      <span className="learning-area-icon" aria-hidden="true">
+                        {area.icon}
+                      </span>
+                      <div>
+                        <span className="learning-step-num">
+                          TRACK {area.step}
+                        </span>
+                        <h4>{area.name}</h4>
+                      </div>
+                    </div>
 
-          <div className="journey-timeline">
-            <div className="timeline-rail" aria-hidden="true" />
-            {milestones.map((item) => (
-              <TimelineItem key={item.id} item={item} />
-            ))}
+                    <span
+                      className={`timeline-status${
+                        area.stage === "Currently Learning"
+                          ? " is-learning"
+                          : " is-foundation"
+                      }`}
+                    >
+                      {area.stage === "Currently Learning" && (
+                        <span
+                          className="timeline-status-dot"
+                          aria-hidden="true"
+                        />
+                      )}
+                      {area.stage}
+                    </span>
+                  </div>
+
+                  <p className="learning-area-focus">{area.focus}</p>
+
+                  <div className="learning-progress-track" aria-hidden="true">
+                    <span
+                      className="learning-progress-fill"
+                      style={{ width: `${area.progress}%` }}
+                    />
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </div>

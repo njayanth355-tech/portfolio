@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   Github,
   ExternalLink,
@@ -8,6 +7,9 @@ import {
   ArrowUpRight,
   ImageOff,
   X,
+  Sparkles,
+  CheckCircle2,
+  Lock,
 } from "lucide-react";
 import {
   projects,
@@ -16,8 +18,17 @@ import {
   type ProjectItem,
   type ProjectStatus,
 } from "../data/projects";
+import { usePointerTilt } from "../animations/usePointerTilt";
+import { useScrollReveal } from "../animations/useScrollReveal";
 
-gsap.registerPlugin(ScrollTrigger);
+type ProjectFilter = "All" | ProjectStatus;
+
+const projectFilters: ProjectFilter[] = [
+  "All",
+  "Completed",
+  "In Progress",
+  "Planned",
+];
 
 function getStatusClass(status: ProjectStatus): string {
   switch (status) {
@@ -34,49 +45,53 @@ export default function Projects() {
   const sectionRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const [statusFilter, setStatusFilter] = useState<ProjectFilter>("All");
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null
   );
+  const tiltHandlers = usePointerTilt({ maxTiltX: 4, maxTiltY: 5 });
 
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+  const visibleProjects =
+    statusFilter === "All"
+      ? projects
+      : projects.filter((project) => project.status === statusFilter);
 
-    if (prefersReducedMotion) return;
+  const countByFilter = (filter: ProjectFilter): number =>
+    filter === "All"
+      ? projects.length
+      : projects.filter((p) => p.status === filter).length;
 
-    const ctx = gsap.context(() => {
+  useScrollReveal(
+    sectionRef,
+    (sectionEl) => {
       gsap.from(".projects-heading", {
-        y: 40,
-        opacity: 0,
-        duration: 0.9,
+        y: 26,
+        duration: 0.75,
         ease: "power3.out",
-        clearProps: "transform,opacity",
+        clearProps: "transform",
         scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 78%",
+          trigger: sectionEl,
+          start: "top 92%",
           once: true,
         },
       });
 
       gsap.from(".project-card", {
-        y: 45,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.12,
+        y: 24,
+        duration: 0.6,
+        stagger: 0.06,
         ease: "power3.out",
-        clearProps: "transform,opacity",
+        clearProps: "transform",
         scrollTrigger: {
           trigger: ".projects-grid",
-          start: "top 82%",
+          start: "top 92%",
           once: true,
         },
       });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+    },
+    { deps: [statusFilter] }
+  );
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -118,6 +133,7 @@ export default function Projects() {
             width={640}
             height={400}
             loading="lazy"
+            decoding="async"
             onError={() => markImageFailed(project.id)}
           />
         ) : (
@@ -127,8 +143,8 @@ export default function Projects() {
               <ImageOff size={22} />
             </span>
             <span className="project-placeholder-title">
-              Preview Coming Soon
-            </span>
+              Screenshot Pending
+            </span>{" "}
             <span className="project-placeholder-path">
               public/images/projects/{project.imageFilename}
             </span>
@@ -153,15 +169,16 @@ export default function Projects() {
       <div className="projects-container">
         <div className="projects-header-row">
           <div className="projects-heading">
-            <span className="section-label">03 — PROJECTS</span>
+            <span className="section-label">04 — PROJECTS</span>
 
             <h2>
               Things I've <span>built.</span>
             </h2>
 
             <p>
-              A mix of live AI platforms, full-stack systems, and ongoing web
-              builds focused on real-world problem solving and clean engineering.
+              Featured engineering builds, security monitoring prototypes,
+              full-stack web systems, and upcoming AI concepts built with clean
+              software architecture.
             </p>
           </div>
 
@@ -177,22 +194,75 @@ export default function Projects() {
           </a>
         </div>
 
+        <div className="projects-toolbar">
+          <div
+            className="editorial-filter-bar"
+            role="group"
+            aria-label="Filter projects by status"
+          >
+            {projectFilters.map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                onClick={() => setStatusFilter(filter)}
+                className={`editorial-filter-btn${
+                  statusFilter === filter ? " is-active" : ""
+                }`}
+                aria-pressed={statusFilter === filter}
+              >
+                <span>{filter}</span>
+                <span className="filter-count">{countByFilter(filter)}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="projects-grid">
-          {projects.map((project) => (
+          {visibleProjects.map((project) => (
             <article
               key={project.id}
-              className={`project-card${project.featured ? " is-featured" : ""}`}
+              onMouseMove={tiltHandlers.onMouseMove}
+              onMouseLeave={tiltHandlers.onMouseLeave}
+              className={`project-card tilt-card${
+                project.featured ? " is-featured" : ""
+              }${project.spotlight ? " is-spotlight" : ""}`}
             >
               {renderProjectMedia(project)}
 
               <div className="project-card-body">
-                <span className="project-index-line">
-                  PROJECT {project.index}
-                </span>
+                <div className="project-card-meta-row">
+                  <span className="project-index-line">
+                    PROJECT {project.index}
+                  </span>
+                  {project.spotlight && (
+                    <span className="project-spotlight-pill">
+                      <Sparkles size={12} aria-hidden="true" />
+                      Featured Case Study
+                    </span>
+                  )}
+                </div>
 
                 <h3>{project.title}</h3>
 
                 <p className="project-description">{project.description}</p>
+
+                {project.highlights && project.highlights.length > 0 && (
+                  <ul className="project-highlights-list">
+                    {project.highlights.map((point) => (
+                      <li key={point}>
+                        <CheckCircle2 size={13} aria-hidden="true" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {(project.repoNote || project.liveNote) && (
+                  <p className="project-access-note">
+                    <Lock size={12} aria-hidden="true" />
+                    <span>{project.repoNote ?? project.liveNote}</span>
+                  </p>
+                )}
 
                 <div
                   className="project-tech-list"
@@ -214,7 +284,7 @@ export default function Projects() {
                       setSelectedProject(project);
                     }}
                   >
-                    <Eye size={15} aria-hidden="true" />
+                    <Eye size={14} aria-hidden="true" />
                     <span>View Project</span>
                   </button>
 
@@ -225,7 +295,7 @@ export default function Projects() {
                       rel="noopener noreferrer"
                       className="project-btn project-btn-github"
                     >
-                      <Github size={15} aria-hidden="true" />
+                      <Github size={14} aria-hidden="true" />
                       <span>GitHub</span>
                     </a>
                   )}
@@ -236,8 +306,9 @@ export default function Projects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="project-btn project-btn-live"
+                      title={project.liveNote ?? "Open live deployment"}
                     >
-                      <ExternalLink size={15} aria-hidden="true" />
+                      <ExternalLink size={14} aria-hidden="true" />
                       <span>Live Demo</span>
                     </a>
                   )}
@@ -280,6 +351,27 @@ export default function Projects() {
               <p className="project-modal-desc">
                 {selectedProject.description}
               </p>
+
+              {selectedProject.highlights &&
+                selectedProject.highlights.length > 0 && (
+                  <ul className="project-highlights-list is-modal">
+                    {selectedProject.highlights.map((point) => (
+                      <li key={point}>
+                        <CheckCircle2 size={14} aria-hidden="true" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+              {(selectedProject.repoNote || selectedProject.liveNote) && (
+                <p className="project-access-note is-modal">
+                  <Lock size={13} aria-hidden="true" />
+                  <span>
+                    {selectedProject.repoNote ?? selectedProject.liveNote}
+                  </span>
+                </p>
+              )}
 
               <div
                 className="project-tech-list"

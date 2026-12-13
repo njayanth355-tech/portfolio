@@ -1,10 +1,9 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
 import { GITHUB_PROFILE_URL, LINKEDIN_PROFILE_URL } from "../data/projects";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useScrollReveal } from "../animations/useScrollReveal";
+import { usePointerTilt } from "../animations/usePointerTilt";
 
 interface SocialPlatformItem {
   id: string;
@@ -113,56 +112,45 @@ const socialPlatforms: SocialPlatformItem[] = [
 
 export default function SocialLinks() {
   const sectionRef = useRef<HTMLElement>(null);
+  const cardTilt = usePointerTilt({ maxTiltX: 3.5, maxTiltY: 4.5 });
 
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+  useScrollReveal(sectionRef, (sectionEl) => {
+    gsap.from(".social-links-heading", {
+      y: 28,
+      duration: 0.75,
+      ease: "power3.out",
+      clearProps: "transform",
+      scrollTrigger: {
+        trigger: sectionEl,
+        start: "top 92%",
+        once: true,
+      },
+    });
 
-    if (prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from(".social-links-heading", {
-        y: 40,
-        opacity: 0,
-        duration: 0.9,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-          once: true,
-        },
-      });
-
-      gsap.from(".social-link-card", {
-        y: 35,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.1,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: ".social-links-grid",
-          start: "top 84%",
-          once: true,
-        },
-      });
-    }, sectionRef);
-
-    ScrollTrigger.refresh();
-    return () => ctx.revert();
-  }, []);
+    gsap.from(".social-link-card", {
+      y: 24,
+      duration: 0.65,
+      stagger: 0.08,
+      ease: "power3.out",
+      clearProps: "transform",
+      scrollTrigger: {
+        trigger: ".social-links-grid",
+        start: "top 92%",
+        once: true,
+      },
+    });
+  });
 
   return (
     <section
+      id="social"
       className="social-links-section"
       aria-labelledby="beyond-the-code-heading"
       ref={sectionRef}
     >
       <div className="social-links-container">
         <div className="social-links-heading">
-          <span className="section-label">CONNECT — SOCIAL PROFILES</span>
+          <span className="section-label">06 — BEYOND THE CODE</span>
 
           <h2 id="beyond-the-code-heading">
             Beyond the <span>Code.</span>
@@ -175,7 +163,7 @@ export default function SocialLinks() {
         </div>
 
         <div className="social-links-grid">
-          {socialPlatforms.map((platform) => (
+          {socialPlatforms.map((platform, index) => (
             <a
               key={platform.id}
               href={platform.url}
@@ -183,15 +171,22 @@ export default function SocialLinks() {
               rel="noopener noreferrer"
               aria-label={platform.ariaLabel}
               className="social-link-card"
+              data-cursor="open"
+              {...cardTilt}
             >
               <div className="social-link-card-top">
                 <div className="social-link-icon" aria-hidden="true">
                   {platform.icon}
                 </div>
 
-                <span className="social-link-arrow" aria-hidden="true">
-                  <ArrowUpRight size={17} />
-                </span>
+                <div className="social-card-top-right">
+                  <span className="social-index-tag">
+                    NET // 0{index + 1}
+                  </span>
+                  <span className="social-link-arrow" aria-hidden="true">
+                    <ArrowUpRight size={17} />
+                  </span>
+                </div>
               </div>
 
               <div className="social-link-body">

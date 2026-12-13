@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   FileText,
   Download,
@@ -8,8 +7,8 @@ import {
   CheckCircle2,
   Sparkles,
 } from "lucide-react";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useScrollReveal } from "../animations/useScrollReveal";
+import { usePointerTilt } from "../animations/usePointerTilt";
 
 const RESUME_FILENAME = "Jayanth_N_Resume.pdf";
 const RESUME_PATH = `${import.meta.env.BASE_URL}resume/${RESUME_FILENAME}`;
@@ -18,45 +17,36 @@ export default function Resume() {
   const sectionRef = useRef<HTMLElement>(null);
   const downloadTimerRef = useRef<number | null>(null);
   const [isDownloading, setIsDownloading] = useState(false);
+  const cardTilt = usePointerTilt({ maxTiltX: 3.5, maxTiltY: 4.5 });
+
+  useScrollReveal(sectionRef, (sectionEl) => {
+    gsap.from(".resume-heading", {
+      y: 28,
+      duration: 0.75,
+      ease: "power3.out",
+      clearProps: "transform",
+      scrollTrigger: {
+        trigger: sectionEl,
+        start: "top 92%",
+        once: true,
+      },
+    });
+
+    gsap.from(".resume-showcase-card", {
+      y: 28,
+      duration: 0.75,
+      ease: "power3.out",
+      clearProps: "transform",
+      scrollTrigger: {
+        trigger: ".resume-showcase-card",
+        start: "top 92%",
+        once: true,
+      },
+    });
+  });
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from(".resume-heading", {
-        y: 40,
-        opacity: 0,
-        duration: 0.9,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-          once: true,
-        },
-      });
-
-      gsap.from(".resume-showcase-card", {
-        y: 42,
-        opacity: 0,
-        duration: 0.85,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: ".resume-showcase-card",
-          start: "top 84%",
-          once: true,
-        },
-      });
-    }, sectionRef);
-
-    ScrollTrigger.refresh();
     return () => {
-      ctx.revert();
       if (downloadTimerRef.current !== null) {
         window.clearTimeout(downloadTimerRef.current);
       }
@@ -78,7 +68,7 @@ export default function Resume() {
     <section className="resume-section" ref={sectionRef}>
       <div className="resume-container">
         <div className="resume-heading">
-          <span className="section-label">07 — MY RESUME</span>
+          <span className="section-label">08 — MY RESUME</span>
 
           <h2>
             A little more <span>about me.</span>
@@ -92,7 +82,15 @@ export default function Resume() {
 
         <div className="resume-showcase-card">
           <div className="resume-preview-pane">
-            <div className="resume-pdf-card">
+            <div className="resume-pdf-card" {...cardTilt}>
+              <div className="resume-dossier-bar">
+                <span className="resume-dossier-code">DOSSIER // CV-2026</span>
+                <span className="resume-status-pill is-ready">
+                  <CheckCircle2 size={13} aria-hidden="true" />
+                  Available
+                </span>
+              </div>
+
               <div className="resume-pdf-header">
                 <div className="resume-doc-icon" aria-hidden="true">
                   <FileText size={26} />
@@ -102,11 +100,6 @@ export default function Resume() {
                   <span className="resume-file-name">{RESUME_FILENAME}</span>
                   <span className="resume-file-type">PDF Document · Ready</span>
                 </div>
-
-                <span className="resume-status-pill is-ready">
-                  <CheckCircle2 size={13} aria-hidden="true" />
-                  Available
-                </span>
               </div>
 
               <div className="resume-pdf-sheet" aria-hidden="true">

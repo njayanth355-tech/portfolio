@@ -1,11 +1,34 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
+type CursorMode = "default" | "interactive" | "view" | "open";
+
+const VIEW_SELECTOR = '[data-cursor="view"], .project-card, .cert-card';
+const OPEN_SELECTOR =
+  '[data-cursor="open"], .social-link-card, a[target="_blank"], .github-profile-btn, .profile-github-btn, .contact-action-btn';
 const INTERACTIVE_SELECTOR =
-  "a, button:not(:disabled), .project-card, .skill-pill, .github-stat-card, .timeline-card, .cert-card, .achievement-card, .profile-card";
+  "a, button:not(:disabled), input, textarea, .skill-pill, .github-stat-card, .timeline-card, .achievement-card, .profile-card, .learning-area-card";
+
+function resolveCursorMode(target: EventTarget | null): CursorMode {
+  const element = target instanceof Element ? target : null;
+  if (!element) return "default";
+
+  // Check clickable external/open buttons before enclosing cards
+  const openMatch = element.closest(OPEN_SELECTOR);
+  if (openMatch) return "open";
+
+  const viewMatch = element.closest(VIEW_SELECTOR);
+  if (viewMatch) return "view";
+
+  if (element.closest(INTERACTIVE_SELECTOR)) return "interactive";
+
+  return "default";
+}
 
 export default function CustomCursor() {
   const ringRef = useRef<HTMLDivElement>(null);
   const auraRef = useRef<HTMLDivElement>(null);
+  const modeRef = useRef<CursorMode>("default");
+  const [cursorMode, setCursorMode] = useState<CursorMode>("default");
 
   useEffect(() => {
     const finePointer = window.matchMedia(
@@ -42,11 +65,15 @@ export default function CustomCursor() {
       frameId = requestAnimationFrame(tick);
     };
 
-    const setInteractiveState = (target: EventTarget | null) => {
-      const element = target instanceof Element ? target : null;
-      const interactive = Boolean(element?.closest(INTERACTIVE_SELECTOR));
-      ring.classList.toggle("is-interactive", interactive);
-      aura.classList.toggle("is-interactive", interactive);
+    const syncCursorMode = (target: EventTarget | null) => {
+      const nextMode = resolveCursorMode(target);
+      if (nextMode !== modeRef.current) {
+        modeRef.current = nextMode;
+        setCursorMode(nextMode);
+      }
+      const isActive = nextMode !== "default";
+      ring.classList.toggle("is-interactive", isActive);
+      aura.classList.toggle("is-interactive", isActive);
     };
 
     const handlePointerMove = (event: PointerEvent) => {
@@ -65,7 +92,7 @@ export default function CustomCursor() {
         aura.classList.add("is-visible");
       }
 
-      setInteractiveState(event.target);
+      syncCursorMode(event.target);
     };
 
     const handlePointerDown = (event: PointerEvent) => {
@@ -79,6 +106,8 @@ export default function CustomCursor() {
 
     const handleHide = () => {
       visible = false;
+      modeRef.current = "default";
+      setCursorMode("default");
       ring.classList.remove("is-visible", "is-interactive", "is-pressed");
       aura.classList.remove("is-visible", "is-interactive");
     };
@@ -100,10 +129,19 @@ export default function CustomCursor() {
     };
   }, []);
 
+  const badgeLabel =
+    cursorMode === "view" ? "VIEW" : cursorMode === "open" ? "OPEN" : null;
+
   return (
     <div className="custom-cursor-layer" aria-hidden="true">
       <div ref={auraRef} className="cursor-aura" />
-      <div ref={ringRef} className="cursor-ring" />
+      <div
+        ref={ringRef}
+        className={`cursor-ring${badgeLabel ? " has-badge" : ""}`}
+        data-mode={cursorMode}
+      >
+        {badgeLabel && <span className="cursor-badge">{badgeLabel}</span>}
+      </div>
     </div>
   );
 }

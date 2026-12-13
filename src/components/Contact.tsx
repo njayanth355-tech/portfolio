@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   Github,
   Linkedin,
@@ -18,8 +17,8 @@ import {
   LINKEDIN_PROFILE_URL,
   CONTACT_EMAIL,
 } from "../data/projects";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useScrollReveal } from "../animations/useScrollReveal";
+import { usePointerTilt } from "../animations/usePointerTilt";
 
 const CONTACT_ENDPOINT =
   (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined)?.trim() ?? "";
@@ -91,45 +90,34 @@ export default function Contact() {
   const [touched, setTouched] = useState<Partial<Record<keyof FormValues, boolean>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<SubmitFeedback | null>(null);
+  const cardTilt = usePointerTilt({ maxTiltX: 3, maxTiltY: 4 });
 
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+  useScrollReveal(sectionRef, (sectionEl) => {
+    gsap.from(".contact-heading", {
+      y: 28,
+      duration: 0.75,
+      ease: "power3.out",
+      clearProps: "transform",
+      scrollTrigger: {
+        trigger: sectionEl,
+        start: "top 92%",
+        once: true,
+      },
+    });
 
-    if (prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from(".contact-heading", {
-        y: 40,
-        opacity: 0,
-        duration: 0.9,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-          once: true,
-        },
-      });
-
-      gsap.from(".contact-form-card, .contact-card", {
-        y: 35,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.12,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: ".contact-layout",
-          start: "top 84%",
-          once: true,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+    gsap.from(".contact-form-card, .contact-card", {
+      y: 26,
+      duration: 0.7,
+      stagger: 0.1,
+      ease: "power3.out",
+      clearProps: "transform",
+      scrollTrigger: {
+        trigger: ".contact-layout",
+        start: "top 92%",
+        once: true,
+      },
+    });
+  });
 
   const handleChange = (field: keyof FormValues, nextValue: string) => {
     setValues((prev) => ({ ...prev, [field]: nextValue }));
@@ -246,7 +234,7 @@ export default function Contact() {
     <section className="contact-section" id="contact" ref={sectionRef}>
       <div className="contact-container">
         <div className="contact-heading">
-          <span className="section-label">04 — CONTACT</span>
+          <span className="section-label">09 — CONTACT</span>
 
           <h2>
             Let's <span>Connect.</span>
@@ -403,7 +391,7 @@ export default function Contact() {
           </form>
 
           <div className="contact-cards">
-            <div className="contact-card">
+            <div className="contact-card" {...cardTilt}>
               <div className="contact-card-icon">
                 <Github size={22} aria-hidden="true" />
               </div>
@@ -427,7 +415,7 @@ export default function Contact() {
               </a>
             </div>
 
-            <div className="contact-card">
+            <div className="contact-card" {...cardTilt}>
               <div className="contact-card-icon">
                 <Linkedin size={22} aria-hidden="true" />
               </div>
@@ -464,7 +452,7 @@ export default function Contact() {
               )}
             </div>
 
-            <div className="contact-card">
+            <div className="contact-card" {...cardTilt}>
               <div className="contact-card-icon">
                 <Mail size={22} aria-hidden="true" />
               </div>
