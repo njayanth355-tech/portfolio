@@ -156,7 +156,8 @@ export default function Resume() {
                 Stack: C, Java, Python, JavaScript, React, Node.js, MySQL
               </li>
               <li>
-                Projects: SENTINEL AI, Academic Ledger, SAMARTHA AI &amp; more
+                Projects: ANNARAKSHA, SENTINEL AI, Canteen Food Management &amp;
+                more
               </li>
             </ul>
 

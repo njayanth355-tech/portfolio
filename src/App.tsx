@@ -28,6 +28,7 @@ import {
   LINKEDIN_PROFILE_URL,
 } from "./data/projects";
 import { developerProfile } from "./data/profile";
+import { trapDialogFocus } from "./utils/trapDialogFocus";
 
 const GitHubActivity = lazy(() => import("./components/GitHubActivity"));
 const CertificationsAchievements = lazy(
@@ -155,6 +156,7 @@ function isValidHomePath(pathname: string): boolean {
 
 function App() {
   const heroRef = useRef<HTMLElement>(null);
+  const drawerPanelRef = useRef<HTMLDivElement>(null);
   const indexButtonRef = useRef<HTMLButtonElement>(null);
   const closeIndexButtonRef = useRef<HTMLButtonElement>(null);
   const [pathname, setPathname] = useState(() => window.location.pathname);
@@ -177,6 +179,24 @@ function App() {
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
+
+  useEffect(() => {
+    document.title = isNotFound
+      ? "404 — Page Not Found | Jayanth N"
+      : "Jayanth N | Developer Portfolio";
+
+    let robotsMeta = document.querySelector<HTMLMetaElement>(
+      'meta[name="robots"]'
+    );
+    if (!robotsMeta) {
+      robotsMeta = document.createElement("meta");
+      robotsMeta.name = "robots";
+      document.head.appendChild(robotsMeta);
+    }
+    robotsMeta.content = isNotFound
+      ? "noindex, nofollow"
+      : "index, follow, max-image-preview:large";
+  }, [isNotFound]);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -307,7 +327,9 @@ function App() {
       if (event.key === "Escape") {
         setIndexOpen(false);
         indexButtonRef.current?.focus();
+        return;
       }
+      trapDialogFocus(drawerPanelRef.current, event);
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -323,11 +345,17 @@ function App() {
   };
 
   const handleBackHome = () => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
     window.history.pushState(null, "", "/");
     setPathname("/");
     setActiveSection("home");
     setIndexOpen(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
   };
 
   const activeChapter =
@@ -430,6 +458,7 @@ function App() {
           >
             <div
               id="chapter-index-drawer"
+              ref={drawerPanelRef}
               className="chapter-overlay-panel"
               role="dialog"
               aria-modal="true"
@@ -677,7 +706,47 @@ function App() {
         <footer className="site-footer site-footer-page">
           <div className="site-footer-inner">
             <span>JAYANTH N. — PORTFOLIO 2026</span>
-            <span>REACT · TYPESCRIPT · GSAP</span>
+            <nav
+              aria-label="Footer links"
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                gap: "18px",
+              }}
+            >
+              <a href="#about" onClick={() => handleNavClick("about")}>
+                ABOUT
+              </a>
+              <a href="#projects" onClick={() => handleNavClick("projects")}>
+                PROJECTS
+              </a>
+              <a href="#contact" onClick={() => handleNavClick("contact")}>
+                CONTACT
+              </a>
+              <a
+                href={GITHUB_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GITHUB
+              </a>
+              <a
+                href={LINKEDIN_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LINKEDIN
+              </a>
+              <a href={`mailto:${CONTACT_EMAIL}`}>EMAIL</a>
+              <a
+                href={`${import.meta.env.BASE_URL}resume/Jayanth_N_Resume.pdf`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                RESUME
+              </a>
+            </nav>
             <button
               type="button"
               className="site-footer-top-btn"

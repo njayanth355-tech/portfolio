@@ -102,18 +102,18 @@ export const achievements: AchievementItem[] = [
     category: "Project Milestones",
     title: "ANNARAKSHA Completed Build",
     description:
-      "Completed the ANNARAKSHA software project with its repository hosted on GitHub.",
-    meta: "Completed Project",
+      "Completed the ANNARAKSHA food rescue and donation platform; repository visibility on GitHub is currently private.",
+    meta: "Completed Project · Private Repo",
     linkUrl: "https://github.com/njayanth355-tech/annaraksha",
-    linkLabel: "View Repository",
+    linkLabel: "Repository (Private)",
   },
   {
     id: "milestone-sentinel-ai",
     category: "Project Milestones",
     title: "SENTINEL AI Live Deployment",
     description:
-      "Built and deployed the SENTINEL AI Flask security monitoring prototype to production on Render alongside full GitHub source code.",
-    meta: "Live Production Build",
+      "Built and deployed the SENTINEL AI Flask security monitoring prototype on Render (protected with HTTP Basic Auth) alongside public GitHub source code.",
+    meta: "Live Auth-Gated Build",
     linkUrl: "https://sentinel-ai-prj9.onrender.com",
     linkLabel: "View Live Build",
   },

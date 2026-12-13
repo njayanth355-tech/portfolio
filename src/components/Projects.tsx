@@ -20,6 +20,7 @@ import {
 } from "../data/projects";
 import { usePointerTilt } from "../animations/usePointerTilt";
 import { useScrollReveal } from "../animations/useScrollReveal";
+import { trapDialogFocus } from "../utils/trapDialogFocus";
 
 type ProjectFilter = "All" | ProjectStatus;
 
@@ -43,6 +44,7 @@ function getStatusClass(status: ProjectStatus): string {
 
 export default function Projects() {
   const sectionRef = useRef<HTMLElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
   const [statusFilter, setStatusFilter] = useState<ProjectFilter>("All");
@@ -99,7 +101,9 @@ export default function Projects() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setSelectedProject(null);
+        return;
       }
+      trapDialogFocus(modalRef.current, event);
     };
 
     const previousOverflow = document.body.style.overflow;
@@ -325,6 +329,7 @@ export default function Projects() {
           onClick={() => setSelectedProject(null)}
         >
           <div
+            ref={modalRef}
             className="project-modal"
             role="dialog"
             aria-modal="true"

@@ -10,12 +10,14 @@ import {
 import CertificationCard from "./CertificationCard";
 import AchievementCard from "./AchievementCard";
 import { useScrollReveal } from "../animations/useScrollReveal";
+import { trapDialogFocus } from "../utils/trapDialogFocus";
 
 type FilterOption = "All" | CertificateCategory;
 const filterOptions: FilterOption[] = ["All", "Courses", "Workshops", "Hackathons"];
 
 export default function CertificationsAchievements() {
   const sectionRef = useRef<HTMLElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
   const [activeFilter, setActiveFilter] = useState<FilterOption>("All");
@@ -77,7 +79,9 @@ export default function CertificationsAchievements() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setSelectedCert(null);
+        return;
       }
+      trapDialogFocus(modalRef.current, event);
     };
 
     const previousOverflow = document.body.style.overflow;
@@ -189,6 +193,7 @@ export default function CertificationsAchievements() {
           onClick={() => setSelectedCert(null)}
         >
           <div
+            ref={modalRef}
             className="project-modal cert-modal"
             role="dialog"
             aria-modal="true"
